@@ -61,3 +61,11 @@ export const repos = [
   { name: 'dklyCTF_writeUP', desc: 'Write-ups and solutions from the dklyCTF competition.', url: 'https://github.com/XConnX/dklyCTF_writeUP' },
   { name: 'CTF-ILP-WriteUp', desc: 'Challenge walkthroughs from the ILP CTF.', url: 'https://github.com/XConnX/CTF-ILP-WriteUp' },
 ]
+
+export const projects = [
+  {
+    name: 'Gempita CTF', tag: 'Featured project', url: 'https://xconnx.github.io/Gempita-CTF/', repo: 'https://github.com/XConnX/Gempita-CTF',
+    desc: 'A Malaysian Army themed Capture The Flag platform: 18 missions across Web, Crypto, Forensics, Reverse, Misc and OSINT, a rank ladder from Rekrut to Jeneral with interview-based promotion, a 3D convoy and a live cyber-attack map of Malaysia.',
+    tech: ['React', 'Three.js', 'Framer Motion', 'WebCrypto ECDSA', 'CTF design'],
+  },
+]
