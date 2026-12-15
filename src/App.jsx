@@ -261,7 +261,7 @@ function Projects() {
         <Reveal key={p.name}>
           <a href={p.url} target="_blank" rel="noopener" className="repo-link">
             <TiltCard className="project" max={4}>
-              <div className="proj-shot"><img src={import.meta.env.BASE_URL + 'gempita-preview.jpg'} alt="Gempita CTF home page" loading="lazy" /></div>
+              <div className="proj-shot"><img src={import.meta.env.BASE_URL + 'gempita-preview.jpg'} alt="Laman utama Gempita CTF" loading="lazy" /></div>
               <div className="proj-body">
                 <div className="repo-top"><span className="proj-tag"><Flag size={14} /> {p.tag}</span><ArrowUpRight className="arrow" size={22} /></div>
                 <h3>{p.name}</h3>
