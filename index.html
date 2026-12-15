@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me — Johnathan anak Thunderbirds</title>
+<meta name="description" content="Johnathan anak Thunderbirds (XConnX) — ethical hacking, secure programming and CTF player based in Kuala Lumpur, Malaysia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05080d; --panel:#0b121c; --panel2:#0f1926; --line:#16283a;
+    --neon:#00ff9c; --cyan:#22d3ee; --pink:#ff2e88; --text:#c9d6e3; --muted:#6b8299;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  a{color:var(--cyan);text-decoration:none}
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.13;pointer-events:none}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);opacity:.45}
+  .scanline{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+  main,nav,footer{position:relative;z-index:2}
+
+  nav{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(5,8,13,.7);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{font-family:var(--mono);font-weight:800;color:var(--neon);letter-spacing:1px}
+  .logo span{color:var(--muted)}
+  .links{display:flex;gap:22px;font-family:var(--mono);font-size:.85rem}
+  .links a{color:var(--muted);transition:.2s}
+  .links a:hover{color:var(--neon)}
+  .links a::before{content:'./';color:var(--neon);opacity:.6}
+
+  section{max-width:1100px;margin:auto;padding:90px 24px}
+  .hero{min-height:88vh;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:60px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--neon);
+    border:1px solid rgba(0,255,156,.35);padding:6px 12px;border-radius:999px;background:rgba(0,255,156,.06)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{font-size:clamp(2.3rem,5.5vw,4.2rem);line-height:1.05;margin:22px 0 14px;color:#fff;font-weight:700}
+  h1 .glitch{position:relative;color:var(--neon);text-shadow:0 0 18px rgba(0,255,156,.45)}
+  h1 .glitch::before,h1 .glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+  h1 .glitch::before{color:var(--pink);animation:g1 3.2s infinite steps(1);clip-path:inset(0 0 60% 0)}
+  h1 .glitch::after{color:var(--cyan);animation:g2 2.7s infinite steps(1);clip-path:inset(55% 0 0 0)}
+  @keyframes g1{0%,92%,100%{transform:none;opacity:0}93%{transform:translate(-3px,-1px);opacity:.8}96%{transform:translate(3px,1px);opacity:.8}}
+  @keyframes g2{0%,88%,100%{transform:none;opacity:0}89%{transform:translate(3px,1px);opacity:.8}94%{transform:translate(-2px,0);opacity:.8}}
+  .typed{font-family:var(--mono);color:var(--cyan);font-size:1.05rem;min-height:1.6em}
+  .typed::after{content:'▋';color:var(--neon);animation:pulse 1s infinite;margin-left:2px}
+  .hero p.lead{color:var(--muted);max-width:560px;margin:18px 0 30px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:.9rem;padding:12px 20px;border-radius:8px;border:1px solid var(--neon);color:var(--neon);transition:.2s}
+  .btn.primary{background:var(--neon);color:#001b10;font-weight:700;box-shadow:0 0 24px rgba(0,255,156,.35)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(0,255,156,.45)}
+
+  .terminal{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,255,156,.06),0 0 60px rgba(34,211,238,.08)}
+  .t-bar{display:flex;gap:7px;padding:12px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .t-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .t-bar i:nth-child(1){background:#ff5f57}.t-bar i:nth-child(2){background:#febc2e}.t-bar i:nth-child(3){background:#28c840}
+  .t-bar b{margin-left:auto;font:400 .75rem var(--mono);color:var(--muted)}
+  .t-body{padding:18px 18px 22px;font:400 .84rem/1.75 var(--mono);min-height:300px}
+  .t-body .p{color:var(--neon)} .t-body .c{color:var(--cyan)} .t-body .m{color:var(--muted)} .t-body .k{color:var(--pink)}
+
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:38px}
+  .sec-head .num{font-family:var(--mono);color:var(--neon);font-size:.95rem}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);color:#fff}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+  .card{background:linear-gradient(180deg,var(--panel),rgba(11,18,28,.6));border:1px solid var(--line);border-radius:12px;padding:24px;position:relative;transition:.25s}
+  .card:hover{border-color:rgba(0,255,156,.4);box-shadow:0 0 30px rgba(0,255,156,.08)}
+  .card p{color:var(--text);margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat b{display:block;font:800 1.6rem var(--mono);color:var(--neon)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .skill h3{font-family:var(--mono);font-size:.95rem;color:var(--cyan);margin-bottom:14px}
+  .skill h3::before{content:'> ';color:var(--neon)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:400 .78rem var(--mono);padding:6px 10px;border-radius:6px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);color:var(--text)}
+
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--neon),var(--cyan),transparent)}
+  .tl{position:relative;margin-bottom:22px}
+  .tl::before{content:'';position:absolute;left:-28px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--neon);box-shadow:0 0 12px var(--neon)}
+  .tl .when{font:400 .8rem var(--mono);color:var(--neon)}
+  .tl h3{color:#fff;font-size:1.15rem;margin:4px 0 2px}
+  .tl .where{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+  .tl ul{list-style:none;color:var(--text);font-size:.93rem}
+  .tl li{padding-left:18px;position:relative;margin:4px 0}
+  .tl li::before{content:'▹';position:absolute;left:0;color:var(--neon)}
+
+  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .cert .issuer{font:400 .78rem var(--mono);color:var(--pink);letter-spacing:1px;text-transform:uppercase}
+  .cert h3{color:#fff;margin:6px 0}
+  .cert .meta{color:var(--muted);font:400 .82rem var(--mono)}
+  .badge{position:absolute;top:20px;right:20px;font-size:1.6rem;filter:drop-shadow(0 0 8px var(--neon))}
+
+  .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .repo{display:block;color:inherit}
+  .repo h3{font-family:var(--mono);color:var(--cyan);font-size:1rem;margin-bottom:8px}
+  .repo p{color:var(--muted);font-size:.92rem}
+  .repo .go{font:400 .8rem var(--mono);color:var(--neon);margin-top:14px;display:inline-block}
+
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin:10px 0 14px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+  .socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:26px;text-align:center;font:400 .8rem var(--mono);color:var(--muted)}
+  footer span{color:var(--neon)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .hero,.about-grid{grid-template-columns:1fr}
+    .links{display:none}
+    section{padding:70px 20px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">XConnX<span>@kl:~$</span></div>
+    <div class="links">
+      <a href="#about">about</a><a href="#skills">skills</a><a href="#experience">experience</a>
+      <a href="#certs">certs</a><a href="#ctf">ctf</a><a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="tag"><span class="dot"></span> SYSTEM ONLINE · Kuala Lumpur, MY</div>
+      <h1>Hi, I'm <span class="glitch" data-text="Johnathan">Johnathan</span><br>anak Thunderbirds</h1>
+      <div class="typed" id="typed"></div>
+      <p class="lead">IT programmer turned security enthusiast. I write code, break code, and play Capture The Flag as <b style="color:var(--neon)">XConnX</b> — documenting every challenge I solve along the way.</p>
+      <div class="btns">
+        <a class="btn primary" href="#ctf">view_writeups()</a>
+        <a class="btn" href="#contact">contact --me</a>
+      </div>
+    </div>
+    <div class="terminal reveal">
+      <div class="t-bar"><i></i><i></i><i></i><b>xconnx@kali: ~</b></div>
+      <div class="t-body" id="term"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head reveal"><span class="num">01.</span><h2>whoami</h2><span class="rule"></span></div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <p>I'm Johnathan, a Sarawakian now based in Kuala Lumpur. I earned a Diploma in Programming (Information Technology) at Polytechnic Mukah, where my final-year project, a <b>Voting Management System</b>, received a silver award.</p>
+        <p>My first job was hands-on: fixing hardware, chasing bugs and supporting users as a computer technician in Sibu. That curiosity about how systems fail pulled me toward security.</p>
+        <p>Today I focus on <b style="color:var(--neon)">ethical hacking and secure programming</b>. I'm EC-Council trained in <i>Programming for Ethical Hacker</i> and I sharpen my skills by competing in CTFs and publishing my write-ups.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b>EC-Council</b><span>Certified training</span></div>
+        <div class="stat"><b>2+</b><span>CTF write-up repos</span></div>
+        <div class="stat"><b>3 yrs</b><span>IT programming diploma</span></div>
+        <div class="stat"><b>9+</b><span>Security & coding skills</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal"><span class="num">02.</span><h2>Arsenal</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="card skill reveal"><h3>offensive_security</h3><div class="chips">
+        <span class="chip">Ethical Hacking</span><span class="chip">Black Hat Python</span><span class="chip">JavaScript for Ethical Hacking</span><span class="chip">CTF</span></div></div>
+      <div class="card skill reveal"><h3>secure_development</h3><div class="chips">
+        <span class="chip">Secure Software Lifecycle</span><span class="chip">Secure Java</span><span class="chip">Secure C++</span><span class="chip">Programming</span></div></div>
+      <div class="card skill reveal"><h3>scripting_&_cli</h3><div class="chips">
+        <span class="chip">Bash Shell Scripting</span><span class="chip">jq</span><span class="chip">Python</span><span class="chip">Linux</span></div></div>
+      <div class="card skill reveal"><h3>systems_&_support</h3><div class="chips">
+        <span class="chip">Computer Repair</span><span class="chip">Technical Support</span><span class="chip">Hardware Setup</span><span class="chip">Troubleshooting</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal"><span class="num">03.</span><h2>Log history</h2><span class="rule"></span></div>
+    <div class="timeline">
+      <div class="card tl reveal">
+        <div class="when">JAN 2018 — MAR 2018</div>
+        <h3>Computer Technician <span style="color:var(--muted);font-weight:400">· Part-time</span></h3>
+        <div class="where">PC Image · Sibu, Sarawak</div>
+        <ul>
+          <li>Performed regular upgrades to keep systems up to date</li>
+          <li>Diagnosed system failures and bugs and restored functionality</li>
+          <li>Set up hardware, installed and configured software and drivers</li>
+          <li>Supported and trained users, and kept repair records</li>
+        </ul>
+      </div>
+      <div class="card tl reveal">
+        <div class="when">JUN 2017 — NOV 2017</div>
+        <h3>Computer Technician <span style="color:var(--muted);font-weight:400">· Internship</span></h3>
+        <div class="where">Sibu Hospital · Sibu, Sarawak</div>
+        <ul><li>Computer repair and technical support in a hospital IT environment</li></ul>
+      </div>
+      <div class="card tl reveal">
+        <div class="when">JUN 2014 — JUN 2017</div>
+        <h3>Diploma in Programming (Information Technology)</h3>
+        <div class="where">Polytechnic Mukah, Sarawak</div>
+        <ul>
+          <li>Silver award: Voting Management System final project</li>
+          <li>Committee member, JTMK Innovation Day 2015</li>
+          <li>Gerak Usahawan Kampus PMU and English Club job-hunting workshop</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head reveal"><span class="num">04.</span><h2>Credentials</h2><span class="rule"></span></div>
+    <div class="certs">
+      <div class="card cert reveal"><span class="badge">🛡️</span>
+        <div class="issuer">EC-Council</div><h3>Programming for Ethical Hacker</h3>
+        <div class="meta">Issued Aug 2024 · Credential ID 1866</div></div>
+      <div class="card cert reveal"><span class="badge">🗺️</span>
+        <div class="issuer">HERE Technologies</div><h3>HERE Map Creator Competition</h3>
+        <div class="meta">Sep 2016 · Map data contribution</div></div>
+    </div>
+  </section>
+
+  <section id="ctf">
+    <div class="sec-head reveal"><span class="num">05.</span><h2>CTF write-ups</h2><span class="rule"></span></div>
+    <div class="repos">
+      <a class="card repo reveal" href="https://github.com/XConnX/dklyCTF_writeUP" target="_blank" rel="noopener">
+        <h3>📁 dklyCTF_writeUP</h3><p>Write-ups and solutions from the dklyCTF competition.</p><span class="go">cat README.md →</span></a>
+      <a class="card repo reveal" href="https://github.com/XConnX/CTF-ILP-WriteUp" target="_blank" rel="noopener">
+        <h3>📁 CTF-ILP-WriteUp</h3><p>Challenge walkthroughs from the ILP CTF.</p><span class="go">cat README.md →</span></a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="tag reveal"><span class="dot"></span> 06. ESTABLISH CONNECTION</div>
+    <h2 class="reveal">Let's connect</h2>
+    <p class="reveal">Open to opportunities in cyber security, CTF teams and collaboration. My inbox and DMs are open.</p>
+    <div class="socials reveal">
+      <a class="btn primary" href="https://www.linkedin.com/in/johnathan-thunderbirds/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/XConnX" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Johnathan anak Thunderbirds · <span>XConnX</span> · stay curious, hack ethically</footer>
+
+<script>
+// Matrix rain
+const cv=document.getElementById('matrix'),cx=cv.getContext('2d');let cols,drops;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/16);drops=Array(cols).fill(0).map(()=>Math.random()*-50)}
+size();addEventListener('resize',size);
+const chars='アカサタナハマヤラ0123456789ABCDEF<>/{}#$';
+function rain(){cx.fillStyle='rgba(5,8,13,.08)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#00ff9c';cx.font='14px JetBrains Mono, monospace';
+  drops.forEach((y,i)=>{cx.fillText(chars[Math.random()*chars.length|0],i*16,y*16);drops[i]=y*16>cv.height&&Math.random()>.975?0:y+1})}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(rain,55);
+
+// Typed roles
+const roles=['Ethical Hacker','CTF Player','Secure Programmer','Bash & Python Scripter'];let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
+(function type(){const w=roles[ri];ty.textContent='> '+w.slice(0,ci);
+  if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(type,1400)}else{del=false;ri=(ri+1)%roles.length}
+  setTimeout(type,del?40:85)})();
+
+// Terminal
+const lines=[
+ ['p','$ ','c','whoami'],['m','johnathan_thunderbirds (aka XConnX)'],
+ ['p','$ ','c','cat profile.json'],
+ ['m','{'],['k','  "location"',  'm',': "Kuala Lumpur, MY",'],['k','  "focus"','m',': ["ethical hacking", "CTF"],'],
+ ['k','  "cert"','m',': "EC-Council PfEH",'],['k','  "langs"','m',': ["python","bash","js","java","c++"]'],['m','}'],
+ ['p','$ ','c','./find_flag.sh --target next_challenge'],['p','[+] ','m','Scanning... access granted ✔']];
+const term=document.getElementById('term');let li=0;
+function addLine(){if(li>=lines.length)return;const d=document.createElement('div');const l=lines[li++];
+  for(let i=0;i<l.length;i+=2){const s=document.createElement('span');s.className=l[i];s.textContent=l[i+1];d.appendChild(s)}
+  term.appendChild(d);setTimeout(addLine,li%3?260:520)}
+setTimeout(addLine,600);
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
